@@ -1,0 +1,61 @@
+<h3>予定一覧</h3>
+
+<% if flash[:notice] %>
+ <p class= "notice"><%= flash[:notice] %></p>
+<% end %>
+
+<div id="flash_messages">
+ <% flash.each do |message_type, message| %>
+  <div class="flash <%= message_type %>"><%= message %></div>
+ <% end %>
+</div>
+
+<p><%= link_to "予定登録", :new_schedule %></p>
+
+<table>
+ <thead>
+  <tr>
+   <th>id</th>
+   <th>タイトル</th>
+   <th>開始日</th>
+   <th>終了日</th>
+   <th>終日</th>
+   <th>更新日時</th>
+  </tr>
+ </thead>
+ 
+ <tbody>
+  <% @schedules.each do |schedule| %>
+    <tr>
+     <td><%= schedule.id %></td>
+     <td><%= schedule.tama %></td>
+     <td><%= l schedule.startday %></td>
+     <td><%= l schedule.endday %></td>
+     <td>
+       <% if schedule&.shujitu? %>
+        <div>〇</div>
+       <% end %>
+     </td>
+     <td><%= l schedule.updated_at %></td>
+     <td>
+      <%= link_to "詳細" , schedule %>
+     </td>
+     <td>
+      <%= link_to "編集" , [:edit , schedule] %>
+     </td>
+     <td>
+      <%= link_to "削除" , schedule, data: {turbo_method: :delete, turbo_confirm: "本当に削除しますか？"} %>
+     </td>
+
+    </tr>
+  <% end %>
+
+  <ul>
+   <li>予定合計<%= @schedules.count %>件</li>
+   <li>本日の日付 <%= l Date.current %></li>
+  </ul>
+ </tbody>
+</table>
+
+
+   

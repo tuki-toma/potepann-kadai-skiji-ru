@@ -1,0 +1,43 @@
+<h3>予定の詳細</h3>
+
+  <div>
+    <%= link_to "← 一覧に戻る" , :schedules %>
+  </div>
+  
+  <div>
+    <%= link_to "編集" , [:edit , @schedule] %>
+  </div>
+
+  <table>
+    <tr>
+      <th>タイトル</th>
+      <td><%= @schedule.tama %></td>
+    </tr>
+
+    <tr>
+      <th>開始日</th>
+      <td><%= l @schedule.startday %></td>
+    </tr>
+
+    <tr>
+      <th>終了日</th>
+      <td><%= l @schedule.endday %></td>
+    </tr>
+
+    <tr>
+      <th>終日</th>
+      <td>
+       <% if @schedule.shujitu? %>
+        <div>〇</div>
+       <% end %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>スケジュールメモ</th>
+      <td><%= @schedule.memo %></td>
+    </tr>
+  </table>
+
+  
+  

@@ -1,0 +1,7 @@
+<%= turbo_stream.remove @schedules %>
+
+<%= turbo_stream.update "flash_messages" do %>
+    <% flash.each do |message_type,message| %>
+        <div><%= message %></div>
+    <% end %>
+<% end %>
