@@ -4,6 +4,12 @@
  <p class= "notice"><%= flash[:notice] %></p>
 <% end %>
 
+<div id="flash_messages">
+ <% flash.each do |message_type, message| %>
+  <div class="flash <%= message_type %>"><%= message %></div>
+ <% end %>
+</div>
+
 <p><%= link_to "予定登録", :new_schedule %></p>
 
 <table>

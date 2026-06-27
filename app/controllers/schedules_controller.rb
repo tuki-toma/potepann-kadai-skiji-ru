@@ -28,7 +28,7 @@ class SchedulesController < ApplicationController
   def update
     @schedule = Schedule.find(params[:id])
     if @schedule.update(params.require(:schedule).permit(:tama, :startday, :endday, :shujitu, :memo))
-      flash[:notice] = "「＃｛＠schedule.id｝」情報を更新しました"
+      flash[:notice] = "情報を更新しました"
       redirect_to :schedules
     else
       render "edit" , status: :unprocessable_entity
@@ -38,7 +38,10 @@ class SchedulesController < ApplicationController
   def destroy
     @schedule = Schedule.find(params[:id])
     @schedule.destroy
-    flash[:notice] = "予定を削除しました"
-    redirect_to :schedules
+    flash.now[:notice] = "予定を削除しました"
+
+    respond_to do |format|
+      format.turbo_stream
+    end
   end
 end
